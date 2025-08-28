@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja Metodista - Comunidade de Fé</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="../LOGO OFICIAL.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vermelho: #C62828;
+            --vermelho-escuro: #8E1B1B;
+            --vermelho-claro: #FF5252;
+            --preto: #111111;
+            --branco: #FFFFFF;
+            --cinza-claro: #F5F5F5;
+            --cinza-escuro: #333333;
+            
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F5;
+            --text-primary: #111111;
+            --text-secondary: #333333;
+            --card-bg: #FFFFFF;
+            --header-bg: #FFFFFF;
+            --footer-bg: #111111;
+            --border-color: #DDDDDD;
+        }
+        
+        .dark-mode {
+            --bg-primary: #121212;
+            --bg-secondary: #1E1E1E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #CCCCCC;
+            --card-bg: #1E1E1E;
+            --header-bg: #1E1E1E;
+            --footer-bg: #000000;
+            --border-color: #444444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-color: var(--bg-primary);
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--vermelho);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--vermelho);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('./Imagem\ WhatsApp\ 2025-08-27\ às\ 23.37.09_53b70063.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--branco);
+            text-align: center;
+            margin-top: 90px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--branco);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--vermelho-escuro);
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .section {
+            padding: 80px 0;
+            background-color: var(--bg-primary);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--vermelho);
+            margin: 15px auto 0;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            margin-bottom: 20px;
+            color: var(--vermelho);
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .news-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-date {
+            color: var(--vermelho);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .news-content h3 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        
+        .ministries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .ministry-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ministry-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .ministry-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .ministry-content {
+            padding: 20px;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .event-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-date {
+            background-color: var(--vermelho);
+            color: var(--branco);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .event-date .day {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .event-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-content h3 {
+            margin-bottom: 10px;
+        }
+        
+        .event-content p {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info h3, .contact-form h3 {
+            margin-bottom: 20px;
+            color: var(--vermelho);
+        }
+        
+        .contact-details {
+            list-style: none;
+        }
+        
+        .contact-details li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--vermelho);
+            min-width: 20px;
+            margin-top: 4px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--cinza-escuro);
+            border-radius: 50%;
+            color: var(--branco);
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--vermelho);
+        }
+        
+        .admin-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+        
+        .admin-button:hover {
+            background-color: var(--vermelho-escuro);
+            transform: scale(1.1);
+        }
+        
+        .admin-button i {
+            font-size: 24px;
+        }
+        
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .admin-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .admin-modal-content {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            transform: translateY(-50px);
+            transition: transform 0.3s;
+        }
+        
+        .admin-modal.active .admin-modal-content {
+            transform: translateY(0);
+        }
+        
+        .admin-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        
+        .admin-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select,
+        .form-group .file-input-container {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .file-input-container {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .file-input-container input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .file-input-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .file-name {
+            font-size: 14px;
+            color: var(--text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 70%;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 10px;
+            display: none;
+            border-radius: 5px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            border-bottom-color: var(--vermelho);
+            color: var(--vermelho);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .admin-item {
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background-color: var(--bg-secondary);
+        }
+        
+        .admin-item h4 {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-primary);
+        }
+        
+        .admin-item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--branco);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h4 {
+            color: var(--branco);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-col h4:after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--vermelho);
+            margin-top: 10px;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul a:hover {
+            color: var(--vermelho);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .copyright a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .copyright a:hover {
+            color: var(--vermelho);
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 90px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--header-bg);
+                width: 100%;
+                height: calc(100vh - 90px);
+                padding: 50px 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                margin-top: 70px;
+                height: 80vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .admin-modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo" id="logo">
+                <img src="../LOGO OFICIAL.ico" alt="Igreja Metodista">
+                <div class="logo-text">Igreja Metodista-Karlos Kitongo</div>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#news">Notícias</a></li>
+                <li><a href="#ministries">Ministérios</a></li>
+                <li><a href="#events">Eventos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 id="hero-title">Bem-vindo à Igreja Metodista</h1>
+            <p id="hero-description">Uma comunidade de fé, esperança e amor, servindo a Cristo e ao próximo desde 1950.</p>
+            <a href="#about" class="btn">Conheça-nos</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 id="about-subtitle">Nossa História</h3>
+                    <div id="about-content">
+                        <p>A Igreja Metodista tem uma rica tradição de fé e serviço. Fundada na compreensão de que a graça de Deus está disponível para todos, buscamos viver nossa fé de maneira prática, servindo à comunidade e compartilhando o amor de Cristo.</p>
+                        <p>Nossa congregação é diversa e acolhedora, composta por pessoas de todas as idades e origens que se reúnem para adorar, aprender e crescer juntos na fé.</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img id="about-image" src="Imagem WhatsApp 2025-08-27 às 23.37.09_53b70063.jpg" alt="Igreja Metodista">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="news">
+        <div class="container">
+            <h2 class="section-title">Notícias da Igreja</h2>
+            <div class="news-grid" id="news-container">
+            </div>
+        </div>
+    </section>
+
+    <section class="section ministries" id="ministries">
+        <div class="container">
+            <h2 class="section-title">Nossos Ministérios</h2>
+            <div class="ministries-grid" id="ministries-container">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="events">
+        <div class="container">
+            <h2 class="section-title">Próximos Eventos</h2>
+            <div class="events-grid" id="events-container">
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informações de Contato</h3>
+                    <ul class="contact-details" id="worship-times">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="contact-address">Av. Principal, 1234, Centro, Cidade</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span id="contact-phone">(+244) 944-692-689</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span id="contact-email">Ricardoalexandremanuelchuma@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span id="worship-times-content">Domingos: Cultos às 9h e 19h<br>Quartas: Estudo Bíblico às 20h</span>
+                        </li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#" id="social-facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" id="social-instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" id="social-youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" id="social-whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Envie uma Mensagem</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>Igreja Metodista</h4>
+                    <p id="footer-description">Uma comunidade de fé, esperança e amor, servindo a Cristo e ao próximo.</p>
+                    <div class="social-icons">
+                        <a href="#" id="footer-facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" id="footer-instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" id="footer-youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" id="footer-whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#news">Notícias</a></li>
+                        <li><a href="#ministries">Ministérios</a></li>
+                        <li><a href="#events">Eventos</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Horários de Culto</h4>
+                    <ul id="footer-worship-times">
+                        <li>Domingo: 9h e 19h</li>
+                        <li>Quarta-feira: 20h</li>
+                        <li>Escola Dominical: 10h</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span id="footer-address">Av. Principal, 1234</span></li>
+                        <li><i class="fas fa-phone"></i> <span id="footer-phone">(244) 3456-7890</span></li>
+                        <li><i class="fas fa-envelope"></i> <span id="footer-email">contato@igrejametodista.org</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <a href="https://www.linkedin.com/in/ricardo-chuma-352071328/" target="_blank">Ricardo Alexandre Manuel Chuma</a>. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="admin-button" id="admin-button">
+        <i class="fas fa-lock"></i>
+    </div>
+
+    <div class="admin-modal" id="admin-modal">
+        <div class="admin-modal-content">
+            <span class="admin-modal-close" id="admin-modal-close">&times;</span>
+            <h2>Área Administrativa</h2>
+            <p>Faça login para gerenciar o conteúdo do site.</p>
+            
+            <form class="admin-form" id="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+
+            <div class="admin-panel" id="admin-panel" style="display: none;">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="home">Início</button>
+                    <button class="tab-btn" data-tab="about">Sobre</button>
+                    <button class="tab-btn" data-tab="news">Notícias</button>
+                    <button class="tab-btn" data-tab="ministries">Ministérios</button>
+                    <button class="tab-btn" data-tab="events">Eventos</button>
+                    <button class="tab-btn" data-tab="contact">Contato</button>
+                </div>
+
+                <div class="tab-content active" id="tab-home">
+                    <h3>Editar Página Inicial</h3>
+                    <form class="admin-form" id="home-form">
+                        <div class="form-group">
+                            <label for="home-title">Título</label>
+                            <input type="text" id="home-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="home-description">Descrição</label>
+                            <textarea id="home-description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="home-background">URL da Imagem de Fundo</label>
+                            <input type="text" id="home-background">
+                        </div>
+                        <button type="submit" class="btn">Salvar</button>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="tab-about">
+                    <h3>Editar Seção Sobre</h3>
+                    <form class="admin-form" id="about-form">
+                        <div class="form-group">
+                            <label for="about-section-title">Título da Seção</label>
+                            <input type="text" id="about-section-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="about-subtitle-input">Subtítulo</label>
+                            <input type="text" id="about-subtitle-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="about-content-input">Conteúdo</label>
+                            <textarea id="about-content-input" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="about-image-input">URL da Imagem</label>
+                            <input type="text" id="about-image-input" required>
+                        </div>
+                        <button type="submit" class="btn">Salvar</button>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="tab-news">
+                    <h3>Gerenciar Notícias</h3>
+                    <form class="admin-form" id="news-form">
+                        <div class="form-group">
+                            <label for="news-title">Título da Notícia</label>
+                            <input type="text" id="news-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="news-content">Conteúdo</label>
+                            <textarea id="news-content" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="news-image-upload">Imagem (PNG, opcional)</label>
+                            <div class="file-input-container">
+                                <div class="file-input-label">
+                                    <span>Selecionar arquivo</span>
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <input type="file" id="news-image-upload" accept=".png">
+                                <div class="file-name" id="news-file-name">Nenhum arquivo selecionado</div>
+                            </div>
+                            <img id="news-image-preview" class="image-preview" alt="Pré-visualização da imagem">
+                        </div>
+                        <button type="submit" class="btn">Publicar Notícia</button>
+                    </form>
+
+                    <div class="existing-news" id="existing-news">
+                        <h3>Notícias Publicadas</h3>
+                        <div id="news-list"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-ministries">
+                    <h3>Gerenciar Ministérios</h3>
+                    <form class="admin-form" id="ministries-form">
+                        <div class="form-group">
+                            <label for="ministry-title">Nome do Ministério</label>
+                            <input type="text" id="ministry-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ministry-description">Descrição</label>
+                            <textarea id="ministry-description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="ministry-image-upload">Imagem (PNG, opcional)</label>
+                            <div class="file-input-container">
+                                <div class="file-input-label">
+                                    <span>Selecionar arquivo</span>
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <input type="file" id="ministry-image-upload" accept=".png">
+                                <div class="file-name" id="ministry-file-name">Nenhum arquivo selecionado</div>
+                            </div>
+                            <img id="ministry-image-preview" class="image-preview" alt="Pré-visualização da imagem">
+                        </div>
+                        <button type="submit" class="btn">Adicionar Ministério</button>
+                    </form>
+
+                    <div class="existing-ministries">
+                        <h3>Ministérios Existentes</h3>
+                        <div id="ministries-list"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-events">
+                    <h3>Gerenciar Eventos</h3>
+                    <form class="admin-form" id="events-form">
+                        <div class="form-group">
+                            <label for="event-title">Título do Evento</label>
+                            <input type="text" id="event-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-date">Data do Evento</label>
+                            <input type="date" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-time">Hora (opcional)</label>
+                            <input type="time" id="event-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-description">Descrição</label>
+                            <textarea id="event-description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-image-upload">Imagem (PNG, opcional)</label>
+                            <div class="file-input-container">
+                                <div class="file-input-label">
+                                    <span>Selecionar arquivo</span>
+                                    <i class="fas fa-upload"></i>
+                                </div>
+                                <input type="file" id="event-image-upload" accept=".png">
+                                <div class="file-name" id="event-file-name">Nenhum arquivo selecionado</div>
+                            </div>
+                            <img id="event-image-preview" class="image-preview" alt="Pré-visualização da imagem">
+                        </div>
+                        <button type="submit" class="btn">Publicar Evento</button>
+                    </form>
+
+                    <div class="existing-events">
+                        <h3>Eventos Publicados</h3>
+                        <div id="events-list"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-contact">
+                    <h3>Gerenciar Informações de Contato</h3>
+                    <form class="admin-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-address-input">Endereço</label>
+                            <input type="text" id="contact-address-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-phone-input">Telefone</label>
+                            <input type="text" id="contact-phone-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email-input">Email</label>
+                            <input type="email" id="contact-email-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sunday-morning">Domingo (manhã)</label>
+                            <input type="text" id="sunday-morning" placeholder="Ex: Culto às 9h">
+                        </div>
+                        <div class="form-group">
+                            <label for="sunday-evening">Domingo (noite)</label>
+                            <input type="text" id="sunday-evening" placeholder="Ex: Culto às 19h">
+                        </div>
+                        <div class="form-group">
+                            <label for="wednesday">Quarta-feira</label>
+                            <input type="text" id="wednesday" placeholder="Ex: Estudo Bíblico às 20h">
+                        </div>
+                        <div class="form-group">
+                            <label for="sunday-school">Escola Dominical</label>
+                            <input type="text" id="sunday-school" placeholder="Ex: Domingo às 10h">
+                        </div>
+                        <div class="form-group">
+                            <label for="other-activities">Outras Atividades</label>
+                            <textarea id="other-activities" placeholder="Ex: Terça-feira - Grupo de Oração às 19h"></textarea>
+                        </div>
+                        <h4>Redes Sociais</h4>
+                        <div class="form-group">
+                            <label for="social-facebook-input">Facebook</label>
+                            <input type="text" id="social-facebook-input" placeholder="URL do Facebook">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-instagram-input">Instagram</label>
+                            <input type="text" id="social-instagram-input" placeholder="URL do Instagram">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-youtube-input">YouTube</label>
+                            <input type="text" id="social-youtube-input" placeholder="URL do YouTube">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-whatsapp-input">WhatsApp</label>
+                            <input type="text" id="social-whatsapp-input" placeholder="URL do WhatsApp">
+                        </div>
+                        <button type="submit" class="btn">Salvar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const churchData = JSON.parse(localStorage.getItem('churchData')) || {
+            hero: {
+                title: "Bem-vindo à Igreja Metodista",
+                description: "Uma comunidade de fé, esperança e amor, servindo a Cristo e ao próximo desde 1950.",
+                backgroundImage: "Imagem WhatsApp 2025-08-27 às 23.37.09_53b70063.jpg"
+            },
+            about: {
+                title: "Sobre Nós",
+                subtitle: "Nossa História",
+                content: "<p>A Igreja Metodista tem uma rica tradição de fé e serviço. Fundada na compreensão de que a graça de Deus está disponível para todos, buscamos viver nossa fé de maneira prática, servindo à comunidade e compartilhando o amor de Cristo.</p><p>Nossa congregação é diversa e acolhedora, composta por pessoas de todas as idades e origens que se reúnem para adorar, aprender e crescer juntos na fé.</p>",
+                image: "Imagem WhatsApp 2025-08-27 às 23.37.09_53b70063.jpg"
+            },
+            news: [],
+            ministries: [
+                {
+                    title: "Ministério de Jovens",
+                    description: "Encontros semanais para jovens de 15 a 30 anos, com estudos bíblicos, atividades sociais e eventos especiais.",
+                    image: "Imagem WhatsApp 2025-08-27 às 23.37.09_53b70063.jpg"
+                },
+                {
+                    title: "Ministério de Mulheres",
+                    description: "Grupo de apoio, estudo e comunhão para mulheres de todas as idades, com reuniões mensais e retiros anuais.",
+                    image: "Imagem WhatsApp 2025-08-27 às 23.37.09_53b70063.jpg"
+                },
+                {
+                    title: "Ministério de Música",
+                    description: "Nossa equipe de louvor lidera a adoração nos cultos e oferece oportunidades para talentos musicais se envolverem.",
+                    image: "Imagem WhatsApp 2025-08-27 às 23.37.09_53b70063.jpg"
+                }
+            ],
+            events: [],
+            contact: {
+                address: "Av. Principal, 1234, Centro, Cidade",
+                phone: "(11) 3456-7890",
+                email: "contato@igrejametodista.org",
+                schedules: {
+                    sundayMorning: "Culto às 9h",
+                    sundayEvening: "Culto às 19h",
+                    wednesday: "Estudo Bíblico às 20h",
+                    sundaySchool: "Escola Dominical às 10h",
+                    otherActivities: ""
+                },
+                socialMedia: {
+                    facebook: "#",
+                    instagram: "#",
+                    youtube: "#",
+                    whatsapp: "#"
+                }
+            },
+            footer: {
+                description: "Uma comunidade de fé, esperança e amor, servindo a Cristo e ao próximo.",
+                address: "Av. Principal, 1234",
+                phone: "(244) 3456-7890",
+                email: "contato@igrejametodista.org"
+            }
+        };
+
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'igreja2023'
+        };
+
+        const adminButton = document.getElementById('admin-button');
+        const adminModal = document.getElementById('admin-modal');
+        const adminModalClose = document.getElementById('admin-modal-close');
+        const loginForm = document.getElementById('login-form');
+        const adminPanel = document.getElementById('admin-panel');
+        const newsForm = document.getElementById('news-form');
+        const eventsForm = document.getElementById('events-form');
+        const ministriesForm = document.getElementById('ministries-form');
+        const contactForm = document.getElementById('contact-form');
+        const homeForm = document.getElementById('home-form');
+        const aboutForm = document.getElementById('about-form');
+        const newsList = document.getElementById('news-list');
+        const eventsList = document.getElementById('events-list');
+        const ministriesList = document.getElementById('ministries-list');
+        const newsContainer = document.getElementById('news-container');
+        const eventsContainer = document.getElementById('events-container');
+        const ministriesContainer = document.getElementById('ministries-container');
+
+        const newsFileInput = document.getElementById('news-image-upload');
+        const newsFileName = document.getElementById('news-file-name');
+        const newsImagePreview = document.getElementById('news-image-preview');
+        const eventFileInput = document.getElementById('event-image-upload');
+        const eventFileName = document.getElementById('event-file-name');
+        const eventImagePreview = document.getElementById('event-image-preview');
+        const ministryFileInput = document.getElementById('ministry-image-upload');
+        const ministryFileName = document.getElementById('ministry-file-name');
+        const ministryImagePreview = document.getElementById('ministry-image-preview');
+
+        let uploadedNewsImageBase64 = '';
+        let uploadedEventImageBase64 = '';
+        let uploadedMinistryImageBase64 = '';
+
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+        if (darkMode) {
+            document.body.classList.add('dark-mode');
+        }
+
+        document.getElementById('logo').addEventListener('click', function() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', darkMode);
+        });
+
+        newsFileInput.addEventListener('change', function(e) {
+            handleImageUpload(e, newsFileName, newsImagePreview, (result) => {
+                uploadedNewsImageBase64 = result;
+            });
+        });
+
+        eventFileInput.addEventListener('change', function(e) {
+            handleImageUpload(e, eventFileName, eventImagePreview, (result) => {
+                uploadedEventImageBase64 = result;
+            });
+        });
+
+        ministryFileInput.addEventListener('change', function(e) {
+            handleImageUpload(e, ministryFileName, ministryImagePreview, (result) => {
+                uploadedMinistryImageBase64 = result;
+            });
+        });
+
+        function handleImageUpload(e, fileNameElement, previewElement, callback) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.type !== 'image/png') {
+                    alert('Por favor, selecione apenas arquivos PNG.');
+                    this.value = '';
+                    fileNameElement.textContent = 'Nenhum arquivo selecionado';
+                    previewElement.style.display = 'none';
+                    return;
+                }
+
+                fileNameElement.textContent = file.name;
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    callback(event.target.result);
+                    previewElement.src = event.target.result;
+                    previewElement.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                fileNameElement.textContent = 'Nenhum arquivo selecionado';
+                callback('');
+                previewElement.style.display = 'none';
+            }
+        }
+
+        function renderAllSections() {
+            renderHero();
+            renderAbout();
+            renderNews();
+            renderMinistries();
+            renderEvents();
+            renderContact();
+            renderFooter();
+        }
+
+        function renderHero() {
+            document.getElementById('hero-title').textContent = churchData.hero.title;
+            document.getElementById('hero-description').textContent = churchData.hero.description;
+            document.querySelector('.hero').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(${churchData.hero.backgroundImage})`;
+        }
+
+        function renderAbout() {
+            document.querySelector('#about .section-title').textContent = churchData.about.title;
+            document.getElementById('about-subtitle').textContent = churchData.about.subtitle;
+            document.getElementById('about-content').innerHTML = churchData.about.content;
+            document.getElementById('about-image').src = churchData.about.image;
+        }
+
+        function renderNews() {
+            const now = new Date();
+            const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            
+            const validNews = churchData.news.filter(item => new Date(item.date) > oneWeekAgo);
+            
+            churchData.news = validNews;
+            localStorage.setItem('churchData', JSON.stringify(churchData));
+            
+            newsContainer.innerHTML = '';
+            
+            if (validNews.length === 0) {
+                newsContainer.innerHTML = '<p class="no-news">Nenhuma notícia publicada ainda.</p>';
+                return;
+            }
+            
+            validNews.forEach((item, index) => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                
+                const newsDate = new Date(item.date).toLocaleDateString('pt-BR');
+                
+                newsCard.innerHTML = `
+                    ${item.image ? `<div class="news-image"><img src="${item.image}" alt="${item.title}"></div>` : ''}
+                    <div class="news-content">
+                        <span class="news-date">${newsDate}</span>
+                        <h3>${item.title}</h3>
+                        <p>${item.content}</p>
+                    </div>
+                `;
+                
+                newsContainer.appendChild(newsCard);
+            });
+        }
+
+        function renderMinistries() {
+            ministriesContainer.innerHTML = '';
+            
+            if (churchData.ministries.length === 0) {
+                ministriesContainer.innerHTML = '<p class="no-ministries">Nenhum ministério cadastrado.</p>';
+                return;
+            }
+            
+            churchData.ministries.forEach((ministry, index) => {
+                const ministryCard = document.createElement('div');
+                ministryCard.className = 'ministry-card';
+                
+                ministryCard.innerHTML = `
+                    <div class="ministry-image">
+                        <img src="${ministry.image}" alt="${ministry.title}">
+                    </div>
+                    <div class="ministry-content">
+                        <h3>${ministry.title}</h3>
+                        <p>${ministry.description}</p>
+                    </div>
+                `;
+                
+                ministriesContainer.appendChild(ministryCard);
+            });
+        }
+
+        function renderEvents() {
+            const now = new Date();
+            
+            const upcomingEvents = churchData.events.filter(item => new Date(item.date + 'T23:59:59') >= now);
+            
+            upcomingEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            eventsContainer.innerHTML = '';
+            
+            if (upcomingEvents.length === 0) {
+                eventsContainer.innerHTML = '<p class="no-events">Nenhum evento programado.</p>';
+                return;
+            }
+            
+            upcomingEvents.forEach((item, index) => {
+                const eventCard = document.createElement('div');
+                eventCard.className = 'event-card';
+                
+                const eventDate = new Date(item.date);
+                const formattedDate = eventDate.toLocaleDateString('pt-BR', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                });
+                
+                eventCard.innerHTML = `
+                    <div class="event-date">
+                        <span class="day">${eventDate.getDate()}</span>
+                        <span>${eventDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        ${item.time ? `<p><strong>Horário:</strong> ${item.time}</p>` : ''}
+                        <a href="#" class="btn">Saiba mais</a>
+                    </div>
+                `;
+                
+                eventsContainer.appendChild(eventCard);
+            });
+        }
+
+        function renderContact() {
+            document.getElementById('contact-address').textContent = churchData.contact.address;
+            document.getElementById('contact-phone').textContent = churchData.contact.phone;
+            document.getElementById('contact-email').textContent = churchData.contact.email;
+            
+            let worshipTimesHTML = `
+                Domingos: ${churchData.contact.schedules.sundayMorning} e ${churchData.contact.schedules.sundayEvening}<br>
+                Quartas: ${churchData.contact.schedules.wednesday}
+            `;
+            
+            if (churchData.contact.schedules.sundaySchool) {
+                worshipTimesHTML += `<br>Escola Dominical: ${churchData.contact.schedules.sundaySchool}`;
+            }
+            
+            if (churchData.contact.schedules.otherActivities) {
+                worshipTimesHTML += `<br>${churchData.contact.schedules.otherActivities}`;
+            }
+            
+            document.getElementById('worship-times-content').innerHTML = worshipTimesHTML;
+            
+            document.getElementById('social-facebook').href = churchData.contact.socialMedia.facebook;
+            document.getElementById('social-instagram').href = churchData.contact.socialMedia.instagram;
+            document.getElementById('social-youtube').href = churchData.contact.socialMedia.youtube;
+            document.getElementById('social-whatsapp').href = churchData.contact.socialMedia.whatsapp;
+        }
+
+        function renderFooter() {
+            document.getElementById('footer-description').textContent = churchData.footer.description;
+            document.getElementById('footer-address').textContent = churchData.footer.address;
+            document.getElementById('footer-phone').textContent = churchData.footer.phone;
+            document.getElementById('footer-email').textContent = churchData.footer.email;
+            
+            document.getElementById('footer-facebook').href = churchData.contact.socialMedia.facebook;
+            document.getElementById('footer-instagram').href = churchData.contact.socialMedia.instagram;
+            document.getElementById('footer-youtube').href = churchData.contact.socialMedia.youtube;
+            document.getElementById('footer-whatsapp').href = churchData.contact.socialMedia.whatsapp;
+            
+            let footerHTML = `
+                <li>Domingo: ${churchData.contact.schedules.sundayMorning} e ${churchData.contact.schedules.sundayEvening}</li>
+                <li>Quarta-feira: ${churchData.contact.schedules.wednesday}</li>
+            `;
+            
+            if (churchData.contact.schedules.sundaySchool) {
+                footerHTML += `<li>Escola Dominical: ${churchData.contact.schedules.sundaySchool}</li>`;
+            }
+            
+            document.getElementById('footer-worship-times').innerHTML = footerHTML;
+        }
+
+        function renderNewsList() {
+            newsList.innerHTML = '';
+            
+            if (churchData.news.length === 0) {
+                newsList.innerHTML = '<p>Nenhuma notícia publicada ainda.</p>';
+                return;
+            }
+            
+            churchData.news.forEach((item, index) => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'admin-item';
+                
+                const newsDate = new Date(item.date).toLocaleDateString('pt-BR');
+                const now = new Date();
+                const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                const isExpired = new Date(item.date) <= oneWeekAgo;
+                
+                newsItem.innerHTML = `
+                    <h4>${item.title} ${isExpired ? '<span style="color: var(--vermelho);">(Expirada)</span>' : ''}</h4>
+                    <p>Publicada em: ${newsDate}</p>
+                    <div class="admin-item-actions">
+                        <button class="btn btn-small delete-news" data-index="${index}">Excluir</button>
+                    </div>
+                `;
+                
+                newsList.appendChild(newsItem);
+            });
+            
+            document.querySelectorAll('.delete-news').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteNews(index);
+                });
+            });
+        }
+
+        function renderEventsList() {
+            eventsList.innerHTML = '';
+            
+            if (churchData.events.length === 0) {
+                eventsList.innerHTML = '<p>Nenhum evento publicado ainda.</p>';
+                return;
+            }
+            
+            churchData.events.forEach((item, index) => {
+                const eventItem = document.createElement('div');
+                eventItem.className = 'admin-item';
+                
+                const eventDate = new Date(item.date);
+                const formattedDate = eventDate.toLocaleDateString('pt-BR');
+                const now = new Date();
+                const isPast = new Date(item.date + 'T23:59:59') < now;
+                
+                eventItem.innerHTML = `
+                    <h4>${item.title} ${isPast ? '<span style="color: var(--vermelho);">(Passado)</span>' : ''}</h4>
+                    <p>Data: ${formattedDate} ${item.time ? `- ${item.time}` : ''}</p>
+                    <div class="admin-item-actions">
+                        <button class="btn btn-small delete-event" data-index="${index}">Excluir</button>
+                    </div>
+                `;
+                
+                eventsList.appendChild(eventItem);
+            });
+            
+            document.querySelectorAll('.delete-event').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteEvent(index);
+                });
+            });
+        }
+
+        function renderMinistriesList() {
+            ministriesList.innerHTML = '';
+            
+            if (churchData.ministries.length === 0) {
+                ministriesList.innerHTML = '<p>Nenhum ministério cadastrado.</p>';
+                return;
+            }
+            
+            churchData.ministries.forEach((item, index) => {
+                const ministryItem = document.createElement('div');
+                ministryItem.className = 'admin-item';
+                
+                ministryItem.innerHTML = `
+                    <h4>${item.title}</h4>
+                    <p>${item.description}</p>
+                    <div class="admin-item-actions">
+                        <button class="btn btn-small delete-ministry" data-index="${index}">Excluir</button>
+                    </div>
+                `;
+                
+                ministriesList.appendChild(ministryItem);
+            });
+            
+            document.querySelectorAll('.delete-ministry').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteMinistry(index);
+                });
+            });
+        }
+
+        function addNews(title, content, image = '') {
+            const newNews = {
+                title,
+                content,
+                image,
+                date: new Date().toISOString()
+            };
+            
+            churchData.news.unshift(newNews);
+            saveChurchData();
+            renderNews();
+            renderNewsList();
+        }
+
+        function addEvent(title, date, description, time = '', image = '') {
+            const newEvent = {
+                title,
+                date,
+                description,
+                time,
+                image
+            };
+            
+            churchData.events.push(newEvent);
+            saveChurchData();
+            renderEvents();
+            renderEventsList();
+        }
+
+        function addMinistry(title, description, image = '') {
+            const newMinistry = {
+                title,
+                description,
+                image
+            };
+            
+            churchData.ministries.push(newMinistry);
+            saveChurchData();
+            renderMinistries();
+            renderMinistriesList();
+        }
+
+        function deleteNews(index) {
+            if (confirm('Tem certeza que deseja excluir esta notícia?')) {
+                churchData.news.splice(index, 1);
+                saveChurchData();
+                renderNews();
+                renderNewsList();
+            }
+        }
+
+        function deleteEvent(index) {
+            if (confirm('Tem certeza que deseja excluir este evento?')) {
+                churchData.events.splice(index, 1);
+                saveChurchData();
+                renderEvents();
+                renderEventsList();
+            }
+        }
+
+        function deleteMinistry(index) {
+            if (confirm('Tem certeza que deseja excluir este ministério?')) {
+                churchData.ministries.splice(index, 1);
+                saveChurchData();
+                renderMinistries();
+                renderMinistriesList();
+            }
+        }
+
+        function saveChurchData() {
+            localStorage.setItem('churchData', JSON.stringify(churchData));
+        }
+
+        function loadHomeData() {
+            document.getElementById('home-title').value = churchData.hero.title;
+            document.getElementById('home-description').value = churchData.hero.description;
+            document.getElementById('home-background').value = churchData.hero.backgroundImage;
+        }
+
+        function loadAboutData() {
+            document.getElementById('about-section-title').value = churchData.about.title;
+            document.getElementById('about-subtitle-input').value = churchData.about.subtitle;
+            document.getElementById('about-content-input').value = churchData.about.content.replace(/<p>|<\/p>/g, '\n');
+            document.getElementById('about-image-input').value = churchData.about.image;
+        }
+
+        function loadContactData() {
+            document.getElementById('contact-address-input').value = churchData.contact.address;
+            document.getElementById('contact-phone-input').value = churchData.contact.phone;
+            document.getElementById('contact-email-input').value = churchData.contact.email;
+            document.getElementById('sunday-morning').value = churchData.contact.schedules.sundayMorning;
+            document.getElementById('sunday-evening').value = churchData.contact.schedules.sundayEvening;
+            document.getElementById('wednesday').value = churchData.contact.schedules.wednesday;
+            document.getElementById('sunday-school').value = churchData.contact.schedules.sundaySchool;
+            document.getElementById('other-activities').value = churchData.contact.schedules.otherActivities;
+            document.getElementById('social-facebook-input').value = churchData.contact.socialMedia.facebook;
+            document.getElementById('social-instagram-input').value = churchData.contact.socialMedia.instagram;
+            document.getElementById('social-youtube-input').value = churchData.contact.socialMedia.youtube;
+            document.getElementById('social-whatsapp-input').value = churchData.contact.socialMedia.whatsapp;
+        }
+
+        adminButton.addEventListener('click', function() {
+            adminModal.classList.add('active');
+        });
+
+        adminModalClose.addEventListener('click', function() {
+            adminModal.classList.remove('active');
+            resetForms();
+        });
+
+        adminModal.addEventListener('click', function(e) {
+            if (e.target === adminModal) {
+                adminModal.classList.remove('active');
+                resetForms();
+            }
+        });
+
+        function resetForms() {
+            newsForm.reset();
+            eventsForm.reset();
+            ministriesForm.reset();
+            
+            uploadedNewsImageBase64 = '';
+            uploadedEventImageBase64 = '';
+            uploadedMinistryImageBase64 = '';
+            
+            newsFileName.textContent = 'Nenhum arquivo selecionado';
+            eventFileName.textContent = 'Nenhum arquivo selecionado';
+            ministryFileName.textContent = 'Nenhum arquivo selecionado';
+            newsImagePreview.style.display = 'none';
+            eventImagePreview.style.display = 'none';
+            ministryImagePreview.style.display = 'none';
+        }
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                loginForm.reset();
+                loginForm.style.display = 'none';
+                adminPanel.style.display = 'block';
+                renderNewsList();
+                renderEventsList();
+                renderMinistriesList();
+                loadHomeData();
+                loadAboutData();
+                loadContactData();
+            } else {
+                alert('Credenciais inválidas. Tente novamente.');
+            }
+        });
+
+        homeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            churchData.hero.title = document.getElementById('home-title').value;
+            churchData.hero.description = document.getElementById('home-description').value;
+            churchData.hero.backgroundImage = document.getElementById('home-background').value;
+            
+            saveChurchData();
+            renderHero();
+            alert('Página inicial atualizada com sucesso!');
+        });
+
+        aboutForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            churchData.about.title = document.getElementById('about-section-title').value;
+            churchData.about.subtitle = document.getElementById('about-subtitle-input').value;
+            churchData.about.content = document.getElementById('about-content-input').value.replace(/\n/g, '<p></p>');
+            churchData.about.image = document.getElementById('about-image-input').value;
+            
+            saveChurchData();
+            renderAbout();
+            alert('Seção "Sobre" atualizada com sucesso!');
+        });
+
+        newsForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('news-title').value;
+            const content = document.getElementById('news-content').value;
+            
+            addNews(title, content, uploadedNewsImageBase64);
+            newsForm.reset();
+            uploadedNewsImageBase64 = '';
+            newsFileName.textContent = 'Nenhum arquivo selecionado';
+            newsImagePreview.style.display = 'none';
+        });
+
+        eventsForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('event-title').value;
+            const date = document.getElementById('event-date').value;
+            const description = document.getElementById('event-description').value;
+            const time = document.getElementById('event-time').value;
+            
+            addEvent(title, date, description, time, uploadedEventImageBase64);
+            eventsForm.reset();
+            uploadedEventImageBase64 = '';
+            eventFileName.textContent = 'Nenhum arquivo selecionado';
+            eventImagePreview.style.display = 'none';
+        });
+
+        ministriesForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('ministry-title').value;
+            const description = document.getElementById('ministry-description').value;
+            
+            addMinistry(title, description, uploadedMinistryImageBase64);
+            ministriesForm.reset();
+            uploadedMinistryImageBase64 = '';
+            ministryFileName.textContent = 'Nenhum arquivo selecionado';
+            ministryImagePreview.style.display = 'none';
+        });
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            churchData.contact.address = document.getElementById('contact-address-input').value;
+            churchData.contact.phone = document.getElementById('contact-phone-input').value;
+            churchData.contact.email = document.getElementById('contact-email-input').value;
+            churchData.contact.schedules.sundayMorning = document.getElementById('sunday-morning').value;
+            churchData.contact.schedules.sundayEvening = document.getElementById('sunday-evening').value;
+            churchData.contact.schedules.wednesday = document.getElementById('wednesday').value;
+            churchData.contact.schedules.sundaySchool = document.getElementById('sunday-school').value;
+            churchData.contact.schedules.otherActivities = document.getElementById('other-activities').value;
+            churchData.contact.socialMedia.facebook = document.getElementById('social-facebook-input').value;
+            churchData.contact.socialMedia.instagram = document.getElementById('social-instagram-input').value;
+            churchData.contact.socialMedia.youtube = document.getElementById('social-youtube-input').value;
+            churchData.contact.socialMedia.whatsapp = document.getElementById('social-whatsapp-input').value;
+            
+            saveChurchData();
+            renderContact();
+            alert('Informações de contato atualizadas com sucesso!');
+        });
+
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                button.classList.add('active');
+                
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+            });
+        });
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+mobileMenuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+        
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 90,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        function init() {
+            renderAllSections();
+        }
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
